@@ -18,7 +18,6 @@
   "overrides": {
     "nanoid": "3.3.18",
     "postcss": "8.5.23",
-    "shell-quote": "1.11.0",
     "source-map-js": "1.2.2"
   }
 }
