@@ -21,9 +21,9 @@ app.innerHTML = `
     <h1>${titleFor(step)}</h1>
     <p class="lead">${leadFor(step)}</p>
     <div class="kv">
-      <div>sessionId：<strong>${sessionId || '(未帶入)'}</strong></div>
-      <div>caseId：<strong>${caseId || '(未帶入)'}</strong></div>
-      <div>step：<strong>${step}</strong></div>
+      <div>sessionId：<strong>${escapeHtml(sessionId || '(未帶入)')}</strong></div>
+      <div>caseId：<strong>${escapeHtml(caseId || '(未帶入)')}</strong></div>
+      <div>step：<strong>${escapeHtml(step)}</strong></div>
     </div>
     <div id="step-body"></div>
     <div class="actions" id="actions"></div>
@@ -188,6 +188,15 @@ function setupPad(canvas) {
   canvas.addEventListener('touchstart', start, { passive: false })
   canvas.addEventListener('touchmove', move, { passive: false })
   canvas.addEventListener('touchend', end)
+}
+
+/** @param {string} value */
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 }
 
 /** @param {string} s */
